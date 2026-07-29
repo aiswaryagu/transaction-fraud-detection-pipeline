@@ -1,0 +1,23 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Environments
+venv/
+.venv/
+env/
+
+# Large / regeneratable data and model artifacts (see data/README.md to regenerate)
+data/raw/*.csv
+data/processed/*.csv
+models/*.joblib
+
+# MLflow tracking data (local, regeneratable by running train_with_mlflow.py)
+mlruns/
+mlflow.db
+
+# OS/editor junk
+.DS_Store
+.vscode/
+.ipynb_checkpoints/

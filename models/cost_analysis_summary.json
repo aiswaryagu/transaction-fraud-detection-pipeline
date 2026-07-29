@@ -1,0 +1,12 @@
+{
+  "investigation_cost_per_flag": 5.0,
+  "optimal_threshold": 0.4876884422110553,
+  "optimal_total_cost": 17420.59,
+  "naive_threshold_total_cost": 18213.07,
+  "flag_nothing_cost": 127715.31999999999,
+  "savings_vs_flag_nothing": 110294.73,
+  "savings_vs_naive_threshold": 792.4799999999996,
+  "true_positives": 185,
+  "false_positives": 1869,
+  "false_negatives": 38
+}

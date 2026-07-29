@@ -1,0 +1,20 @@
+{
+  "logistic_regression": {
+    "pr_auc": 0.24534017272711564,
+    "roc_auc": 0.9140777931904208,
+    "recall_at_1pct_fpr": 0.30493273542600896,
+    "recall_at_5pct_fpr": 0.5829596412556054
+  },
+  "random_forest": {
+    "pr_auc": 0.19998883987064914,
+    "roc_auc": 0.9003773791813564,
+    "recall_at_1pct_fpr": 0.20179372197309417,
+    "recall_at_5pct_fpr": 0.452914798206278
+  },
+  "xgboost": {
+    "pr_auc": 0.23601202361933077,
+    "roc_auc": 0.8991280793185471,
+    "recall_at_1pct_fpr": 0.25112107623318386,
+    "recall_at_5pct_fpr": 0.5336322869955157
+  }
+}
