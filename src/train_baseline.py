@@ -29,6 +29,7 @@ from sklearn.metrics import (
     classification_report, confusion_matrix
 )
 from xgboost import XGBClassifier
+from config import FEATURE_COLS_NUMERIC, FEATURE_COLS_CATEGORICAL
 import joblib
 
 DATA_PATH = "data/processed/transactions_features.csv"
@@ -73,13 +74,8 @@ def main():
     print("Loading cleaned, feature-engineered data...")
     df = load_features(DATA_PATH)
 
-    feature_cols_numeric = [
-        "amount", "is_online", "is_new_device", "customer_tenure_days",
-        "customer_avg_spend", "txn_count_last_1h", "txn_count_last_24h",
-        "hour_of_day", "day_of_week", "is_odd_hour", "amount_to_avg_ratio",
-        "is_new_customer", "is_refund"
-    ]
-    feature_cols_categorical = ["merchant_category", "merchant_country"]
+    feature_cols_numeric = FEATURE_COLS_NUMERIC
+    feature_cols_categorical = FEATURE_COLS_CATEGORICAL
 
     X = df[feature_cols_numeric + feature_cols_categorical]
     y = df["is_fraud"]

@@ -19,6 +19,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import average_precision_score, roc_auc_score
 from xgboost import XGBClassifier
+from config import FEATURE_COLS_NUMERIC, FEATURE_COLS_CATEGORICAL
 import mlflow
 import mlflow.sklearn
 
@@ -30,14 +31,8 @@ mlflow.set_tracking_uri("file:./mlruns")
 DATA_PATH = "data/processed/transactions_features.csv"
 EXPERIMENT_NAME = "fraud-detection-baseline"
 
-FEATURE_COLS_NUMERIC = [
-    "amount", "is_online", "is_new_device", "customer_tenure_days",
-    "customer_avg_spend", "txn_count_last_1h", "txn_count_last_24h",
-    "hour_of_day", "day_of_week", "is_odd_hour", "amount_to_avg_ratio",
-    "is_new_customer", "is_refund"
-]
-FEATURE_COLS_CATEGORICAL = ["merchant_category", "merchant_country"]
-
+feature_cols_numeric = FEATURE_COLS_NUMERIC
+feature_cols_categorical = FEATURE_COLS_CATEGORICAL
 
 def load_features(path):
     df = pd.read_csv(path, parse_dates=["timestamp"])

@@ -23,6 +23,7 @@ import joblib
 import json
 import os
 import matplotlib.pyplot as plt
+from config import FEATURE_COLS_NUMERIC, FEATURE_COLS_CATEGORICAL
 
 FEATURES_PATH = "data/processed/transactions_features.csv"
 MODEL_PATH = "models/best_model.joblib"
@@ -81,13 +82,8 @@ def main():
     pipe = joblib.load(MODEL_PATH)
     test_df = load_test_split(FEATURES_PATH)
 
-    feature_cols_numeric = [
-        "amount", "is_online", "is_new_device", "customer_tenure_days",
-        "customer_avg_spend", "txn_count_last_1h", "txn_count_last_24h",
-        "hour_of_day", "day_of_week", "is_odd_hour", "amount_to_avg_ratio",
-        "is_new_customer", "is_refund"
-    ]
-    feature_cols_categorical = ["merchant_category", "merchant_country"]
+    feature_cols_numeric = FEATURE_COLS_NUMERIC
+    feature_cols_categorical = FEATURE_COLS_CATEGORICAL
     X_test = test_df[feature_cols_numeric + feature_cols_categorical]
     y_test = test_df["is_fraud"].values
     amounts = test_df["amount"].values
