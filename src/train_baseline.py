@@ -30,7 +30,10 @@ from sklearn.metrics import (
 )
 from xgboost import XGBClassifier
 from config import FEATURE_COLS_NUMERIC, FEATURE_COLS_CATEGORICAL
+from datetime import datetime, timezone
 import joblib
+import os
+import json
 
 DATA_PATH = "data/processed/transactions_features.csv"
 MODEL_DIR = "models"
@@ -139,17 +142,25 @@ def main():
     best_name = max(results, key=lambda k: results[k]["pr_auc"])
     print(f"\n{'='*60}\nBest model by PR-AUC: {best_name}\n{'='*60}")
 
-    import os
     os.makedirs(MODEL_DIR, exist_ok=True)
     joblib.dump(results[best_name]["pipeline"], f"{MODEL_DIR}/best_model.joblib")
     print(f"Saved best model to {MODEL_DIR}/best_model.joblib")
 
-    # Save a metrics summary for the README
+    # Save a metrics summary for the README, tagged with a model_version
+    # so cost_analysis.py and the API can detect if they ever fall out of
+    # sync with a retrained model.
+    model_version = datetime.now(timezone.utc).isoformat()
     summary = {k: {m: v for m, v in vals.items() if m != "pipeline"} for k, vals in results.items()}
-    import json
+    metrics_output = {
+        "model_version": model_version,
+        "best_model": best_name,
+        "results": summary,
+    }
+
     with open(f"{MODEL_DIR}/metrics_summary.json", "w") as f:
-        json.dump(summary, f, indent=2)
+        json.dump(metrics_output, f, indent=2)
     print(f"Saved metrics summary to {MODEL_DIR}/metrics_summary.json")
+    print(f"Model version: {model_version}")
 
 
 if __name__ == "__main__":

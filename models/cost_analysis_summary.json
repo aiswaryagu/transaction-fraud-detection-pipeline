@@ -1,4 +1,5 @@
 {
+  "model_version": "2026-07-30T20:32:22.975961+00:00",
   "investigation_cost_per_flag": 5.0,
   "optimal_threshold": 0.4876884422110553,
   "optimal_total_cost": 17420.59,

@@ -135,7 +135,14 @@ def main():
     plt.savefig(plot_path, dpi=120)
     print(f"\nSaved chart to {plot_path}")
 
+    os.makedirs(MODEL_DIR, exist_ok=True)
+
+    with open(f"{MODEL_DIR}/metrics_summary.json") as f:
+        training_summary = json.load(f)
+    model_version = training_summary["model_version"]
+
     summary = {
+        "model_version": model_version,
         "investigation_cost_per_flag": INVESTIGATION_COST_PER_FLAG,
         "optimal_threshold": float(best_row["threshold"]),
         "optimal_total_cost": float(best_row["total_cost"]),
@@ -147,11 +154,10 @@ def main():
         "false_positives": int(best_row["false_positives"]),
         "false_negatives": int(best_row["false_negatives"]),
     }
-    os.makedirs(MODEL_DIR, exist_ok=True)
     with open(f"{MODEL_DIR}/cost_analysis_summary.json", "w") as f:
         json.dump(summary, f, indent=2)
     print(f"Saved cost analysis summary to {MODEL_DIR}/cost_analysis_summary.json")
-
+    print(f"Model version: {model_version}")
 
 if __name__ == "__main__":
     main()
