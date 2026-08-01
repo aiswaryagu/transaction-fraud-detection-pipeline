@@ -166,6 +166,10 @@ drill-down table of currently flagged transactions.
 streamlit run dashboard/app.py
 ```
 
+![Dashboard overview](docs/dashboard_overview.png)
+
+![Dashboard detail: category breakdown and flagged transactions](docs/dashboard_detail.png)
+
 ## Architecture
 
 ```
