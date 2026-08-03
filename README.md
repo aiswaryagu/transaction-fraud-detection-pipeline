@@ -1,4 +1,4 @@
-# Transaction Risk / Fraud Detection Pipeline
+# Transaction Risk/Fraud Detection Pipeline
 
 This project implements an end-to-end fraud detection pipeline for card transactions using synthetic 
 data designed to reflect realistic fraud patterns. It aims to identify suspicious transactions while 
